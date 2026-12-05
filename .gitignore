@@ -1,0 +1,11 @@
+.env
+*.db
+*.sqlite*
+*.AppImage
+*.gguf
+*secret*
+*token*
+__pycache__/
+.venv/
+auth.json
+*cache*.json

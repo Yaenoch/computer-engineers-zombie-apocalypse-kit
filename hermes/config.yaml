@@ -1,0 +1,174 @@
+_config_version: 54
+
+database:
+  journal_mode: "wal"
+
+runtime:
+  nofile_soft_limit: 4096
+  malloc_arena_max: 4
+
+attachments:
+  storage: "hermes-home"
+
+plugins:
+  clone_timeout_seconds: 300
+  enabled:
+    - hermes-themes-pack
+  disabled: []
+
+# Main local agent (Ollama - gemma4-e2b-32k)
+model:
+  default: "gemma4-26b-qat-65k:latest"
+  context_length: 32768
+  ollama_num_ctx: 32768
+  provider: "custom"
+  base_url: "http://127.0.0.1:11434/v1"
+
+# Local Ollama endpoint (Laptop 1 - Quadro P2000)
+providers:
+  ollama-local:
+    base_url: "http://127.0.0.1:11434/v1"
+    api_key: "ollama"
+    request_timeout_seconds: 300
+
+# Background tasks routed to the same loaded model to avoid VRAM swapping
+auxiliary:
+  context_compression:
+    provider: "custom"
+    model: "gemma4-e2b-32k"
+    base_url: "http://127.0.0.1:11434/v1"
+  session_title:
+    provider: "custom"
+    model: "gemma4-e2b-32k"
+    base_url: "http://127.0.0.1:11434/v1"
+  vision:
+    provider: "custom"
+    model: "gemma4-e2b-32k"
+    base_url: "http://127.0.0.1:11434/v1"
+
+# Subagents routed to OpenRouter free tier
+delegation:
+  max_iterations: 250
+  provider: "openrouter"
+  model: "deepseek/deepseek-chat-v3-0324:free"
+
+fallback_providers:
+  - provider: "nous"
+    model: "upstage/solar-mini4:free"
+    base_url: "https://inference-api.nousresearch.com/v1"
+
+kanban:
+  review_dispatch: true
+
+cron:
+  catch_up_missed: true
+
+terminal:
+  backend: "local"
+  cwd: "."
+  timeout: 180
+  home_mode: "auto"
+  docker_mount_cwd_to_workspace: false
+  lifetime_seconds: 300
+  process_wait_auto_notify: true
+  client_env_passthrough: []
+  container_cpu: 1
+  container_memory: 5120
+  container_disk: 51200
+  container_persistent: true
+
+browser:
+  inactivity_timeout: 120
+  cloud_provider: local
+
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: false
+  non_interactive_hard_stop_enabled: true
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 5
+    same_tool_failure: 8
+    idempotent_no_progress: 5
+
+compression:
+  enabled: true
+  checkpoint_required: false
+  progress_notices: false
+  threshold: 0.75
+  codex_gpt55_autoraise: true
+  target_ratio: 0.20
+  protect_last_n: 6
+  min_tail_user_messages: 1
+  max_attempts: 3
+  codex_app_server_auto: native
+  codex_responses_native: false
+  codex_responses_compact_threshold:
+  protect_first_n: 2
+  idle_compact_after_seconds: 0
+  hygiene_max_turn_hold_seconds: 10
+  proactive_prune_tokens: 0
+  proactive_prune_min_result_chars: 8000
+  proactive_prune_min_reclaim_tokens: 4096
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  prefetch_spill_enabled: false
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 10
+
+max_concurrent_sessions:
+group_sessions_per_user: true
+
+hosted_rooms:
+  discussion:
+    max_rounds: 3
+    max_messages: 10
+
+streaming:
+  enabled: true
+
+skills:
+  creation_nudge_interval: 15
+
+agent:
+  max_turns: 150
+  reasoning_effort: "medium"
+  service_tier: ""
+  fast_auto_seconds: 60
+  daybreak: false
+  personalities: {}
+
+platform_toolsets:
+  cli: [a2a, clarify, code_execution, computer_use, connections, context_engine, cronjob, delegation, file, memory, session_search, terminal, todo, web]
+  telegram: [hermes-telegram]
+  discord: [hermes-discord]
+  whatsapp: [hermes-whatsapp]
+  slack: [hermes-slack]
+  signal: [hermes-signal]
+  qqbot: [hermes-qqbot]
+
+stt:
+  enabled: true
+  local:
+    model: "base"
+  language: "en"
+  openai:
+    model: "whisper-1"
+    language: ""
+    timeout: 60
+    max_retries: 1
+
+code_execution:
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+display:
+  skin: miasma

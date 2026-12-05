@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 1978,
+    "create_time": 1796398128.23,
+    "purpose": "cli",
+    "install": "5b0a6e066b8f",
+    "spawner_pid": null,
+    "spawner_create": null,
+    "registered_at": 1796398130.5814583,
+    "argv": "-c",
+    "host": "",
+    "port": null,
+    "profile": "",
+    "hermes_home": "/home/enoch/.hermes",
+    "isolated": false,
+    "boot_start": 1743.23,
+    "spawner_boot": null,
+    "boot_id": "ea676a30-1092-435f-88f8-38f9ce86149d"
+  }
+]

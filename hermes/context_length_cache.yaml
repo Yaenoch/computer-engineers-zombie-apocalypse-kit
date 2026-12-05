@@ -1,0 +1,4 @@
+context_lengths:
+  gemma4:26b-a4b@http://127.0.0.1:11434/v1: 262144
+  gemma4-26b-70k@http://127.0.0.1:11434/v1: 71680
+  gemma4:e2b@http://127.0.0.1:11434/v1: 131072
