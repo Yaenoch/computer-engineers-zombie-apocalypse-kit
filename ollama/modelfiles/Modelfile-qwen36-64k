@@ -1,0 +1,4 @@
+FROM /home/andy/Downloads/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+PARAMETER num_ctx 65536
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95

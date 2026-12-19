@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "orng",
+    "mode": "dark"
+  },
+  "animations": false,
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide",
+    "markdown": "rendered",
+    "permissions": "prompt"
+  },
+  "tabs": {
+    "mode": "auto"
+  },
+  "diffs": {
+    "view": "auto"
+  },
+  "debug": {
+    "devtools": true
+  },
+  "terminal": {
+    "copy": "select"
+  }
+}
